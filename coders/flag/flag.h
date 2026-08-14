@@ -10,14 +10,16 @@ typedef enum s_scheduler
 typedef struct s_flag
 {
     int number_of_coders;
-    int time_to_burnout;
-    int time_to_compile;
-    int time_to_debug;
-    int time_to_refactor;
+    long time_to_burnout;
+    long time_to_compile;
+    long time_to_debug;
+    long time_to_refactor;
     int number_of_compiles_required;
     int dongle_cooldown;
     t_scheduler scheduler;
 } t_flag;
+
+int parsing_flag(int argc, char **argv, t_flag *flag);
 
 #endif
 

@@ -1,24 +1,33 @@
-GCC = cc
-FLAGS = -Wall -Werror -Wextra -pthread
-FILES = codexion.c
-DIRECTORY = /coders
+CC        = cc
+CFLAGS    = -Wall -Wextra -Werror
+# CFLAGS += -pthread
 
-$(ALL):
-	ls
+NAME      = codexion.out
 
-all:
-	$(GCC) $(FLAGS) -c $(FILES)
+SRCS      = coders/codexion.c \
+			coders/flag/parsing_flag.c \
+			coders/utils/ft_str_tolower.c
+OBJS      = $(SRCS:.c=.o)
+
+DIRECTORY ?= .
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf *.o
+	rm -f $(OBJS)
 
 fclean: clean
-	rm -rf *.out
-
-bonus:
-	echo ${DIRECTORY}
-
-norminette:
-	norminette ${FILES}
+	rm -f $(NAME)
 
 re: fclean all
+
+norminette:
+	norminette $(SRCS)
+
+.PHONY: all clean fclean re bonus norminette
