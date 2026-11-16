@@ -1,6 +1,19 @@
 #ifndef UTILS_H
 #define UTILS_H
 
+# include <stdio.h>
+
+typedef enum Action
+{
+    TAKE,
+    COMPILE,
+    DEBUG,
+    REFACTOR,
+    BURNOUT
+} t_action;
+
+
 char *ft_str_tolower(char *str);
+void print_format(t_action action, long timestamp, int coder);
 
 #endif
