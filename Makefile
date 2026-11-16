@@ -6,7 +6,8 @@ NAME      = codexion.out
 
 SRCS      = coders/codexion.c \
 			coders/flag/parsing_flag.c \
-			coders/utils/ft_str_tolower.c
+			coders/utils/ft_str_tolower.c coders/utils/ft_print_format.c \
+			coders/coders/init_coders.c
 OBJS      = $(SRCS:.c=.o)
 
 DIRECTORY ?= .
