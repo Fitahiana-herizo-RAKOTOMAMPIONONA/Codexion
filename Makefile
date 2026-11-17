@@ -31,4 +31,10 @@ re: fclean all
 norminette:
 	norminette $(SRCS)
 
+valgrind-datares:
+	valgrind --tool=helgrind ./codexion.out 4 2 3 4 5 6 7 fifo
+
+test:
+	valgrind --track-origins=yes --leak-check=full -s ./codexion.out 4 800 200 200 200 3 50 fifo
+
 .PHONY: all clean fclean re bonus norminette

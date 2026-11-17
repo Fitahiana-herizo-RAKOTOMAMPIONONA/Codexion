@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:40:45 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/16 12:20:27 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/17 10:40:15 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,14 +33,15 @@ int init_coders(t_simulation *sim)
     return (1);
 }
 
+
 int init_dongle(t_simulation *sim)
 {
     int i;
-
+    
     sim->dongles = malloc(sim->flag.number_of_coders * sizeof(t_dongle));
     if (!sim->dongles)
-        return (0);
-
+    return (0);
+    
     i = 0;
     while (i < sim->flag.number_of_coders)
     {
@@ -49,4 +50,10 @@ int init_dongle(t_simulation *sim)
         i++;
     }
     return (1);
+}
+
+void free_coders_dongles(t_simulation *sim)
+{
+    free(sim->coders);
+    free(sim->dongles);
 }

@@ -22,7 +22,6 @@ int main(int argc, char **argv)
         printf("%ld", sim.flag.time_to_debug);
         printf("%ld", sim.flag.time_to_refactor);
     }
-    print_format(DEBUG, 2, 2);
     init_coders(&sim);
     init_dongle(&sim);
     if (debug)
@@ -43,4 +42,5 @@ int main(int argc, char **argv)
             i++;
         }
     }
+    free_coders_dongles(&sim);
 }
