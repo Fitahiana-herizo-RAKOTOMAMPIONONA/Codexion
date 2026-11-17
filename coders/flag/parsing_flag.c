@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_flag.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrakoto2 <hrakoto>                         +#+  +:+       +#+        */
+/*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 08:29:40 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/16 08:29:41 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/17 14:30:55 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,16 @@ static int	parse_int(char *str, int *value)
 	return (1);
 }
 
+static int	parse_int_zero(char *str, int *value)
+{
+	if (!is_number(str))
+		return (0);
+	*value = atoi(str);
+	if (*value < 0)
+		return (0);
+	return (1);
+}
+
 static int	parse_long(char *str, long *value)
 {
 	if (!is_number(str))
@@ -65,7 +75,7 @@ int	parsing_flag(int argc, char **argv, t_flag *flag)
         || !parse_long(argv[4], &flag->time_to_debug)
         || !parse_long(argv[5], &flag->time_to_refactor)
         || !parse_int(argv[6], &flag->number_of_compiles_required)
-        || !parse_int(argv[7], &flag->dongle_cooldown))
+        || !parse_int_zero(argv[7], &flag->dongle_cooldown))
     {
         printf("Error: number argument invalid.\n");
         return (0);
