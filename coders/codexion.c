@@ -8,7 +8,7 @@ int main(int argc, char **argv)
     t_simulation sim;
     int debug;
 
-    debug = 1;
+    debug = 0;
     if (!parsing_flag(argc, argv, &sim.flag))
         return (1);
     

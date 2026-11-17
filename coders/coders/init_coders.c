@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:40:45 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/17 10:40:15 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/17 13:18:55 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,20 @@ int init_dongle(t_simulation *sim)
         i++;
     }
     return (1);
+}
+
+int assign_dongle(t_simulation sim)
+{
+    int i;
+
+    i = 0;
+    while (i < sim.flag.number_of_coders)
+    {
+        sim.coders[i].left = sim.dongles[i - 1] % sim.flag.number_of_coders;
+        sim.coders[i].right = sim.dongles[i]
+        i++;
+    }
+    
 }
 
 void free_coders_dongles(t_simulation *sim)
