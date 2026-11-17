@@ -43,4 +43,6 @@ int main(int argc, char **argv)
         }
     }
     free_coders_dongles(&sim);
+
+    printf("%ld", get_current_time());
 }

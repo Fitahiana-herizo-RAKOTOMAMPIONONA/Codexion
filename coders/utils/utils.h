@@ -13,7 +13,9 @@ typedef enum Action
 } t_action;
 
 
-char *ft_str_tolower(char *str);
-void print_format(t_action action, long timestamp, int coder);
+char    *ft_str_tolower(char *str);
+void    print_format(t_action action, long timestamp, int coder);
+long    get_current_time(void);
+long    get_elapsed_time(long start_time);
 
 #endif
