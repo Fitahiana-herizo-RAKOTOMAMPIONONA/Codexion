@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:40:45 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/17 14:37:28 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/18 10:08:22 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,42 @@ int     can_take_dongles(t_coder *coder, long current_time)
             return (1);
     }
     return (0);
+}
+
+void compile(t_simulation *sim, t_coder *coder)
+{
+    coder->last_compile_start = get_current_time();
+    coder->compile_count++;
+
+    print_format(COMPILE,
+        get_elapsed_time(sim->start_time),
+        coder->id);
+
+    precise_sleep(sim->flag.time_to_compile);
+}
+
+void    debug(t_simulation *sim, t_coder *coder)
+{
+    print_format(DEBUG, get_elapsed_time(sim->start_time), coder->id);
+    precise_sleep(sim->flag.time_to_debug);
+}
+
+
+void    refactoring(t_simulation *sim, t_coder *coder)
+{
+    print_format(REFACTOR, get_elapsed_time(sim->start_time), coder->id);
+    precise_sleep(sim->flag.time_to_refactor);
+}
+
+void coder_routine(t_simulation *sim, t_coder *coder)
+{
+    if (take_dongles(sim, coder, get_current_time()))
+    {
+        compile(sim, coder);
+        release_dongles(coder, get_current_time(), sim->flag.dongle_cooldown);
+        debug(sim, coder);
+        refactoring(sim, coder);
+    }
 }
 
 void free_coders_dongles(t_simulation *sim)

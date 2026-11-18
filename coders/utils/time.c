@@ -13,3 +13,14 @@ long get_elapsed_time(long start_time)
 {
     return (get_current_time() - start_time);
 }
+
+void precise_sleep(long duration_ms)
+{
+    struct timespec req;
+
+    req.tv_sec = duration_ms / 1000;
+    req.tv_nsec = (duration_ms % 1000) * 1000000L;
+
+    while (nanosleep(&req, &req) == -1)
+    {}
+}

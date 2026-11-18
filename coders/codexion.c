@@ -27,10 +27,11 @@ void status_dongle(t_simulation *sim)
     i = 0;
     while (i < sim->flag.number_of_coders)
     {
-        printf("Dongle %d : %s | Available at: %ld\n",
+        printf("Dongle %d : %s | Available at: %ld   current TIme %ld\n",
             sim->dongles[i].id,
             sim->dongles[i].available ? "OCCUPIED" : "FREE",
-            sim->dongles[i].available_at);
+            sim->dongles[i].available_at,
+            get_current_time());
         i++;
     }
 }
@@ -64,9 +65,8 @@ int main(int argc, char **argv)
         }
         i = 0;
         status_dongle(&sim);
-        take_dongles(&sim, &sim.coders[0], get_current_time());
-        status_dongle(&sim);
-        release_dongles(&sim.coders[0], get_current_time(), sim.flag.dongle_cooldown);
+        coder_routine(&sim, &sim.coders[0]);
+        coder_routine(&sim, &sim.coders[1]);
         status_dongle(&sim);
     }
     free_coders_dongles(&sim);

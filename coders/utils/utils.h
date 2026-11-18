@@ -15,6 +15,7 @@ typedef enum Action
 
 char    *ft_str_tolower(char *str);
 void    print_format(t_action action, long timestamp, int coder);
+void    precise_sleep(long duration_ms);
 long    get_current_time(void);
 long    get_elapsed_time(long start_time);
 
