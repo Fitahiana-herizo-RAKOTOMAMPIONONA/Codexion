@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:01:31 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/18 10:07:20 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/18 14:34:57 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include "../flag/flag.h"
 # include "../coders/coders.h"
 # include "../dongle/dongle.h"
+# include "../heap/heap.h"
 # include <pthread.h>
 
 typedef struct s_simulation
@@ -25,6 +26,7 @@ typedef struct s_simulation
     t_dongle        *dongles;
     long            start_time;
     int             stop;
+    t_heap          heap;
     pthread_mutex_t print_mutex;
     pthread_mutex_t state_mutex;
 }   t_simulation;
