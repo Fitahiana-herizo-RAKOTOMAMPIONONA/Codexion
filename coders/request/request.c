@@ -1,5 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   request.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/18 15:31:46 by hrakoto2          #+#    #+#             */
+/*   Updated: 2026/11/18 15:31:47 by hrakoto2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "request.h"
 #include <stdlib.h>
+#include "../flag/flag.h"
 
 t_request create_request(int coder_id, long request_time, long deadline)
 {
@@ -56,6 +69,21 @@ int add_request(t_request_queue *queue, t_request request)
     queue->requests[queue->size] = request;
     queue->size++;
     return (1);
+}
+
+int compare_request(t_request a, t_request b, int scheduler)
+{
+    if (scheduler == FIFO)
+    {
+        if (a.request_time != b.request_time)
+            return (a.request_time < b.request_time);
+    }
+    else if (scheduler == EDF)
+    {
+        if (a.deadline != b.deadline)
+            return (a.deadline < b.deadline);
+    }
+    return (a.coder_id < b.coder_id);
 }
 
 void free_requests(t_request_queue *queue)

@@ -36,6 +36,24 @@ void status_dongle(t_simulation *sim)
     }
 }
 
+int initilize_simulation(t_simulation *sim)
+{
+    if (!init_coders(sim))
+    {
+        printf("Error initialisation coders");
+        return (0);
+    }
+    if (!init_dongle(sim))
+    {
+        printf("Error initialisation dongle");
+        free_coders_dongles(sim);
+        return (0);
+    }
+    assign_dongle(sim);
+    init_heap(&sim->heap, sim->flag.number_of_coders);
+    return (1);
+}
+
 int main(int argc, char **argv)
 {
     t_simulation sim;
@@ -46,14 +64,8 @@ int main(int argc, char **argv)
     if (!parsing_flag(argc, argv, &sim.flag))
         return (1);
     
-    if (!init_coders(&sim))
+    if (!initilize_simulation(&sim))
         return (1);
-    if (!init_dongle(&sim))
-    {
-        free_coders_dongles(&sim);
-        return (1);
-    }
-    assign_dongle(&sim);
     if (debug)
     {
         int i = 0;
@@ -74,5 +86,6 @@ int main(int argc, char **argv)
         coder_routine(&sim, &sim.coders[1]);
         status_dongle(&sim);
     }
+    printf(" ============================================== %d       %d=========================================", sim.heap.queue.capacity , sim.heap.queue.size);
     free_coders_dongles(&sim);
 }
