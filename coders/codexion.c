@@ -46,8 +46,13 @@ int main(int argc, char **argv)
     if (!parsing_flag(argc, argv, &sim.flag))
         return (1);
     
-    init_coders(&sim);
-    init_dongle(&sim);
+    if (!init_coders(&sim))
+        return (1);
+    if (!init_dongle(&sim))
+    {
+        free_coders_dongles(&sim);
+        return (1);
+    }
     assign_dongle(&sim);
     if (debug)
     {

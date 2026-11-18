@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:40:45 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/18 10:08:22 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/18 11:06:09 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int init_coders(t_simulation *sim)
 {
     int i;
 
-    sim->coders = malloc(sim->flag.number_of_coders * sizeof(t_coder));
+    sim->coders = ft_calloc(sim->flag.number_of_coders , sizeof(t_coder));
     if (!sim->coders)
         return (0);
 
@@ -39,7 +39,7 @@ int init_dongle(t_simulation *sim)
 {
     int i;
     
-    sim->dongles = malloc(sim->flag.number_of_coders * sizeof(t_dongle));
+    sim->dongles = ft_calloc(sim->flag.number_of_coders , sizeof(t_dongle));
     if (!sim->dongles)
     return (0);
     
