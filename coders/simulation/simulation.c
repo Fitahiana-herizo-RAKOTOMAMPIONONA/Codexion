@@ -1,0 +1,68 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   simulation.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/19 10:01:46 by hrakoto2          #+#    #+#             */
+/*   Updated: 2026/11/19 10:29:41 by hrakoto2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "simulation.h"
+#include "../scheduler/scheduler.h"
+#include "../utils/utils.h"
+
+int init_simulation_sync(t_simulation *sim)
+{
+    if (pthread_mutex_init(&sim->print_mutex, NULL) != 0)
+        return (0);
+
+    if (pthread_mutex_init(&sim->state_mutex, NULL) != 0)
+    {
+        pthread_mutex_destroy(&sim->print_mutex);
+        return (0);
+    }
+
+    if (pthread_mutex_init(&sim->scheduler_mutex, NULL) != 0)
+    {
+        pthread_mutex_destroy(&sim->state_mutex);
+        pthread_mutex_destroy(&sim->print_mutex);
+        return (0);
+    }
+
+    if (pthread_cond_init(&sim->scheduler_cond, NULL) != 0)
+    {
+        pthread_mutex_destroy(&sim->scheduler_mutex);
+        pthread_mutex_destroy(&sim->state_mutex);
+        pthread_mutex_destroy(&sim->print_mutex);
+        return (0);
+    }
+    return (1);
+}
+
+int start_simulation(t_simulation *sim)
+{
+    int i;
+
+    sim->stop = 0;
+    sim->start_time = get_current_time();
+
+    if (pthread_create(&sim->scheduler_thread, NULL,
+            scheduler_routine, sim) != 0)
+        return (0);
+
+    i = 0;
+    while (i < sim->flag.number_of_coders)
+    {
+        if (pthread_create(&sim->coders[i].thread, NULL,
+                coder_routine, &sim->coders[i]) != 0)
+        {
+            /* Gestion de l'arrêt à ajouter */
+            return (0);
+        }
+        i++;
+    }
+    return (1);
+}

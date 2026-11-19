@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:01:31 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/18 14:34:57 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/19 10:31:19 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,20 +27,28 @@ typedef struct s_simulation
     long            start_time;
     int             stop;
     t_heap          heap;
+    pthread_t       scheduler_thread;
     pthread_mutex_t print_mutex;
     pthread_mutex_t state_mutex;
+    pthread_mutex_t scheduler_mutex;
+    pthread_cond_t  scheduler_cond;
 }   t_simulation;
 
 int     init_coders(t_simulation *sim);
 int     init_dongle(t_simulation *sim);
 void    free_coders_dongles(t_simulation *sim);
+void    destroy_coders_mutexes(t_simulation *sim, int count);
 void    assign_dongle(t_simulation *sim);
 
 int     take_dongles(t_simulation *sim, t_coder *coder, long current_time);
-void    release_dongles(t_coder *coder, long current_time, int dongle_cooldown);
+void    release_dongles(t_simulation *sim, t_coder *coder, long current_time, int dongle_cooldown);
 int     can_take_dongles(t_coder *coder, long current_time);
 
 void    compile(t_simulation *sim, t_coder *coder);
-void    coder_routine(t_simulation *sim, t_coder *coder);
+void    *coder_routine(void *arg);
+
+
+int     start_simulation(t_simulation *sim);
+int     init_simulation_sync(t_simulation *sim);
 
 #endif
