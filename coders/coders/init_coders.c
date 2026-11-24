@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:40:45 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/18 11:06:09 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/24 13:47:08 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,13 @@
 #include "../simulation/simulation.h"
 #include "../utils/utils.h"
 #include <stdlib.h>
+#include "../scheduler/scheduler.h"
 
 int init_coders(t_simulation *sim)
 {
     int i;
 
-    sim->coders = ft_calloc(sim->flag.number_of_coders , sizeof(t_coder));
+    sim->coders = ft_calloc(sim->flag.number_of_coders, sizeof(t_coder));
     if (!sim->coders)
         return (0);
 
@@ -29,9 +30,34 @@ int init_coders(t_simulation *sim)
         sim->coders[i].id = i + 1;
         sim->coders[i].compile_count = 0;
         sim->coders[i].last_compile_start = 0;
+        sim->coders[i].granted = 0;
+        sim->coders[i].waiting = 0;
+
+        sim->coders[i].sim = sim;
+        if (pthread_mutex_init(&sim->coders[i].mutex, NULL) != 0)
+            return (destroy_coders_mutexes(sim, i), 0);
+
+        if (pthread_cond_init(&sim->coders[i].cond, NULL) != 0)
+        {
+            pthread_mutex_destroy(&sim->coders[i].mutex);
+            return (destroy_coders_mutexes(sim, i), 0);
+        }
         i++;
     }
     return (1);
+}
+
+void destroy_coders_mutexes(t_simulation *sim, int count)
+{
+    int i;
+
+    i = 0;
+    while (i < count)
+    {
+        pthread_cond_destroy(&sim->coders[i].cond);
+        pthread_mutex_destroy(&sim->coders[i].mutex);
+        i++;
+    }
 }
 
 
@@ -70,27 +96,31 @@ void assign_dongle(t_simulation *sim)
 
 int take_dongles(t_simulation *sim, t_coder *coder, long current_time)
 {
-    if (!can_take_dongles(coder, current_time))
+    if (can_take_dongles(coder, current_time))
         return (0);
 
     coder->left->available = 1;
     coder->right->available = 1;
 
-    // coder->left->available_at = get_current_time() + sim->flag.time_to_compile + sim->flag.dongle_cooldown;
-    // coder->right->available_at = get_current_time() + sim->flag.time_to_compile + sim->flag.dongle_cooldown;
-    
-    print_format(TAKE, get_elapsed_time(sim->start_time), coder->id);
-    print_format(TAKE, get_elapsed_time(sim->start_time), coder->id);
+    print_format(sim, TAKE, get_elapsed_time(sim->start_time), coder->id);
+    print_format(sim, TAKE, get_elapsed_time(sim->start_time), coder->id);
     return (1);
 }
 
-void release_dongles(t_coder *coder, long current_time, int dongle_cooldown)
+void release_dongles(t_simulation *sim, t_coder *coder,
+    long current_time, int dongle_cooldown)
 {
+    pthread_mutex_lock(&sim->scheduler_mutex);
+
     coder->left->available = 0;
     coder->right->available = 0;
 
     coder->left->available_at = current_time + dongle_cooldown;
     coder->right->available_at = current_time + dongle_cooldown;
+
+    pthread_cond_broadcast(&sim->scheduler_cond);
+
+    pthread_mutex_unlock(&sim->scheduler_mutex);
 }
 
 int     can_take_dongles(t_coder *coder, long current_time)
@@ -105,44 +135,93 @@ int     can_take_dongles(t_coder *coder, long current_time)
     return (0);
 }
 
-void compile(t_simulation *sim, t_coder *coder)
+int compile(t_simulation *sim, t_coder *coder)
 {
+    pthread_mutex_lock(&sim->state_mutex);
     coder->last_compile_start = get_current_time();
     coder->compile_count++;
+    pthread_mutex_unlock(&sim->state_mutex);
 
-    print_format(COMPILE,
-        get_elapsed_time(sim->start_time),
-        coder->id);
+    print_format(sim, COMPILE,
+        get_elapsed_time(sim->start_time), coder->id);
 
-    precise_sleep(sim->flag.time_to_compile);
+    return (interruptible_sleep(sim, sim->flag.time_to_compile));
 }
 
-void    debug(t_simulation *sim, t_coder *coder)
+int debug(t_simulation *sim, t_coder *coder)
 {
-    print_format(DEBUG, get_elapsed_time(sim->start_time), coder->id);
-    precise_sleep(sim->flag.time_to_debug);
+    print_format(sim, DEBUG,
+        get_elapsed_time(sim->start_time), coder->id);
+
+    return (interruptible_sleep(sim, sim->flag.time_to_debug));
 }
 
-
-void    refactoring(t_simulation *sim, t_coder *coder)
+int refactoring(t_simulation *sim, t_coder *coder)
 {
-    print_format(REFACTOR, get_elapsed_time(sim->start_time), coder->id);
-    precise_sleep(sim->flag.time_to_refactor);
+    print_format(sim, REFACTOR,
+        get_elapsed_time(sim->start_time), coder->id);
+
+    return (interruptible_sleep(sim, sim->flag.time_to_refactor));
 }
 
-void coder_routine(t_simulation *sim, t_coder *coder)
+void *coder_routine(void *arg)
 {
-    if (take_dongles(sim, coder, get_current_time()))
+    t_coder         *coder;
+    t_simulation    *sim;
+
+    coder = (t_coder *)arg;
+    sim = coder->sim;
+
+    while (1)
     {
-        compile(sim, coder);
-        release_dongles(coder, get_current_time(), sim->flag.dongle_cooldown);
-        debug(sim, coder);
-        refactoring(sim, coder);
+        pthread_mutex_lock(&sim->state_mutex);
+        if (sim->stop
+            || coder->compile_count >= sim->flag.number_of_compiles_required)
+        {
+            pthread_mutex_unlock(&sim->state_mutex);
+            break ;
+        }
+        pthread_mutex_unlock(&sim->state_mutex);
+
+        if (!submit_request(sim, coder))
+        {
+            pthread_mutex_lock(&sim->state_mutex);
+            sim->stop = 1;
+            pthread_mutex_unlock(&sim->state_mutex);
+            break ;
+        }
+        wait_for_grant(coder);
+
+        pthread_mutex_lock(&sim->state_mutex);
+        if (sim->stop)
+        {
+            pthread_mutex_unlock(&sim->state_mutex);
+            break ;
+        }
+        pthread_mutex_unlock(&sim->state_mutex);
+        take_dongles(sim, coder, get_current_time());
+        if (!compile(sim, coder))
+        {
+            release_dongles(sim, coder, get_current_time(),
+                sim->flag.dongle_cooldown);
+            return (NULL);
+        }
+
+        release_dongles(sim, coder, get_current_time(),
+            sim->flag.dongle_cooldown);
+
+        if (!debug(sim, coder))
+            return (NULL);
+
+        if (!refactoring(sim, coder))
+            return (NULL);
     }
+    return (NULL);
 }
 
 void free_coders_dongles(t_simulation *sim)
 {
+    free_requests(&sim->heap.queue);
     free(sim->coders);
     free(sim->dongles);
 }

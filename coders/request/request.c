@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 15:31:46 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/18 15:31:47 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/19 09:39:54 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ int add_request(t_request_queue *queue, t_request request)
     return (1);
 }
 
-int compare_request(t_request a, t_request b, int scheduler)
+int compare_request(t_request a, t_request b, t_scheduler scheduler)
 {
     if (scheduler == FIFO)
     {

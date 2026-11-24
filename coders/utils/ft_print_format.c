@@ -6,14 +6,17 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 08:29:23 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/17 14:10:32 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/24 09:06:18 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "utils.h"
 
-void print_format(t_action action, long timestamp, int coder)
+void print_format(t_simulation *sim, t_action action,
+    long timestamp, int coder)
 {
+    pthread_mutex_lock(&sim->print_mutex);
+
     printf("%ld %d ", timestamp, coder);
     if (action == TAKE)
         printf("has taken a dongle");
@@ -26,4 +29,6 @@ void print_format(t_action action, long timestamp, int coder)
     else if (action == BURNOUT)
         printf("burned out");
     printf("\n");
+
+    pthread_mutex_unlock(&sim->print_mutex);
 }
