@@ -1,5 +1,6 @@
 #include "time.h"
 #include <sys/time.h>
+#include "../simulation/simulation.h"
 
 long get_current_time(void)
 {
@@ -24,3 +25,4 @@ void precise_sleep(long duration_ms)
     while (nanosleep(&req, &req) == -1)
     {}
 }
+

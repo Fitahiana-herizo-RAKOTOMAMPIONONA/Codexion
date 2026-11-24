@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:01:31 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/19 10:31:19 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/24 10:13:29 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ typedef struct s_simulation
     int             stop;
     t_heap          heap;
     pthread_t       scheduler_thread;
+    pthread_t       monitor;
     pthread_mutex_t print_mutex;
     pthread_mutex_t state_mutex;
     pthread_mutex_t scheduler_mutex;

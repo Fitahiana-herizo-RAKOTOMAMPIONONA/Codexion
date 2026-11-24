@@ -11,7 +11,8 @@ SRCS      = coders/codexion.c \
 			coders/heap/heap.c \
 			coders/request/request.c \
 			coders/scheduler/scheduler.c \
-			coders/simulation/simulation.c
+			coders/simulation/simulation.c \
+			coders/monitor/monitor.c
 			
 OBJS      = $(SRCS:.c=.o)
 

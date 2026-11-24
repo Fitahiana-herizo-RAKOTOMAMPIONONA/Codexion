@@ -6,13 +6,14 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 10:01:46 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/19 10:29:41 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/24 12:36:51 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "simulation.h"
 #include "../scheduler/scheduler.h"
 #include "../utils/utils.h"
+#include "../monitor/monitor.h"
 
 int init_simulation_sync(t_simulation *sim)
 {
@@ -42,12 +43,20 @@ int init_simulation_sync(t_simulation *sim)
     return (1);
 }
 
+
 int start_simulation(t_simulation *sim)
 {
     int i;
 
     sim->stop = 0;
     sim->start_time = get_current_time();
+
+    i = 0;
+    while (i < sim->flag.number_of_coders)
+    {
+        sim->coders[i].last_compile_start = sim->start_time;
+        i++;
+    }
 
     if (pthread_create(&sim->scheduler_thread, NULL,
             scheduler_routine, sim) != 0)
@@ -59,10 +68,15 @@ int start_simulation(t_simulation *sim)
         if (pthread_create(&sim->coders[i].thread, NULL,
                 coder_routine, &sim->coders[i]) != 0)
         {
-            /* Gestion de l'arrêt à ajouter */
+            
             return (0);
         }
         i++;
     }
+
+    if (pthread_create(&sim->monitor, NULL,
+        monitor_routine, sim) != 0)
+        return (0);
+    pthread_join(sim->monitor, NULL);
     return (1);
 }

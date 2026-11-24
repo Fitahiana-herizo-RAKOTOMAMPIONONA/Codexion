@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:40:45 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/19 10:32:47 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/24 11:01:43 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ void assign_dongle(t_simulation *sim)
 
 int take_dongles(t_simulation *sim, t_coder *coder, long current_time)
 {
-    if (!can_take_dongles(coder, current_time))
+    if (can_take_dongles(coder, current_time))
         return (0);
 
     coder->left->available = 1;
@@ -105,8 +105,8 @@ int take_dongles(t_simulation *sim, t_coder *coder, long current_time)
     // coder->left->available_at = get_current_time() + sim->flag.time_to_compile + sim->flag.dongle_cooldown;
     // coder->right->available_at = get_current_time() + sim->flag.time_to_compile + sim->flag.dongle_cooldown;
     
-    print_format(TAKE, get_elapsed_time(sim->start_time), coder->id);
-    print_format(TAKE, get_elapsed_time(sim->start_time), coder->id);
+    print_format(sim, TAKE, get_elapsed_time(sim->start_time), coder->id);
+    print_format(sim, TAKE, get_elapsed_time(sim->start_time), coder->id);
     return (1);
 }
 
@@ -139,7 +139,7 @@ void compile(t_simulation *sim, t_coder *coder)
     coder->last_compile_start = get_current_time();
     coder->compile_count++;
 
-    print_format(COMPILE,
+    print_format(sim, COMPILE,
         get_elapsed_time(sim->start_time),
         coder->id);
 
@@ -148,14 +148,14 @@ void compile(t_simulation *sim, t_coder *coder)
 
 void    debug(t_simulation *sim, t_coder *coder)
 {
-    print_format(DEBUG, get_elapsed_time(sim->start_time), coder->id);
+    print_format(sim, DEBUG, get_elapsed_time(sim->start_time), coder->id);
     precise_sleep(sim->flag.time_to_debug);
 }
 
 
 void    refactoring(t_simulation *sim, t_coder *coder)
 {
-    print_format(REFACTOR, get_elapsed_time(sim->start_time), coder->id);
+    print_format(sim, REFACTOR, get_elapsed_time(sim->start_time), coder->id);
     precise_sleep(sim->flag.time_to_refactor);
 }
 
@@ -194,7 +194,7 @@ void *coder_routine(void *arg)
             break ;
         }
         pthread_mutex_unlock(&sim->state_mutex);
-
+        take_dongles(sim, coder, get_current_time());
         compile(sim, coder);
         release_dongles(sim, coder, get_current_time(),
             sim->flag.dongle_cooldown);

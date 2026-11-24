@@ -1,6 +1,6 @@
 *This project has been created as part of the 42 curriculum by hrakoto2.*
 
-# Codexion
+# Codexion 1.5
 
 ## Description
 
