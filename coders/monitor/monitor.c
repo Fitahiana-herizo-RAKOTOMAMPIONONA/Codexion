@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:10:00 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/24 11:21:24 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/24 13:05:26 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,12 +32,14 @@ int simulation_finished(t_simulation *sim)
     return (1);
 }
 
+
 void set_simulation_stop(t_simulation *sim)
 {
     int i;
 
     pthread_mutex_lock(&sim->state_mutex);
     sim->stop = 1;
+    pthread_cond_broadcast(&sim->sleep_cond);
     pthread_mutex_unlock(&sim->state_mutex);
 
     pthread_mutex_lock(&sim->scheduler_mutex);

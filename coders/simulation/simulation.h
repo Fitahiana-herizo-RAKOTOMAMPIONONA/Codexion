@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:01:31 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/24 10:13:29 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/24 13:16:17 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ typedef struct s_simulation
     pthread_mutex_t state_mutex;
     pthread_mutex_t scheduler_mutex;
     pthread_cond_t  scheduler_cond;
+    pthread_cond_t  sleep_cond;
 }   t_simulation;
 
 int     init_coders(t_simulation *sim);
@@ -45,11 +46,12 @@ int     take_dongles(t_simulation *sim, t_coder *coder, long current_time);
 void    release_dongles(t_simulation *sim, t_coder *coder, long current_time, int dongle_cooldown);
 int     can_take_dongles(t_coder *coder, long current_time);
 
-void    compile(t_simulation *sim, t_coder *coder);
+int     compile(t_simulation *sim, t_coder *coder);
 void    *coder_routine(void *arg);
 
 
 int     start_simulation(t_simulation *sim);
 int     init_simulation_sync(t_simulation *sim);
+int     simulation_stopped(t_simulation *sim);
 
 #endif

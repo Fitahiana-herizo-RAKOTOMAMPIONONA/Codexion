@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:29:52 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/19 10:37:47 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/24 13:19:34 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,19 @@ int submit_request(t_simulation *sim, t_coder *coder)
 
 int wait_for_grant(t_coder *coder)
 {
+    t_simulation *sim;
+
+    sim = coder->sim;
     pthread_mutex_lock(&coder->mutex);
-    while (!coder->granted)
+    while (!coder->granted && !simulation_stopped(sim))
         pthread_cond_wait(&coder->cond, &coder->mutex);
+
+    if (simulation_stopped(sim))
+    {
+        pthread_mutex_unlock(&coder->mutex);
+        return (0);
+    }
+
     coder->granted = 0;
     pthread_mutex_unlock(&coder->mutex);
     return (1);
@@ -86,7 +96,7 @@ void *scheduler_routine(void *arg)
 
     sim = (t_simulation *)arg;
     pthread_mutex_lock(&sim->scheduler_mutex);
-    while (!sim->stop)
+    while (!simulation_stopped(sim))
     {
         if (!heap_peek(&sim->heap, &request))
         {
