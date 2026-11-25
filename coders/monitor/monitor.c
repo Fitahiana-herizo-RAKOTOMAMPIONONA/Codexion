@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:10:00 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 08:35:26 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 10:44:46 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,17 +52,34 @@ void	set_simulation_stop(t_simulation *sim)
 	}
 }
 
+// int	check_burnout(t_simulation *sim, t_coder *coder)
+// {
+// 	long	current_time;
+// 	long	elapsed_time;
+
+// 	current_time = get_current_time();
+// 	elapsed_time = current_time - coder->last_compile_start;
+// 	if (elapsed_time >= sim->flag.time_to_burnout)
+// 		return (1);
+// 	return (0);
+// }
 int	check_burnout(t_simulation *sim, t_coder *coder)
 {
 	long	current_time;
 	long	elapsed_time;
+	long	last_compile_start;
+
+	pthread_mutex_lock(&sim->state_mutex);
+	last_compile_start = coder->last_compile_start;
+	pthread_mutex_unlock(&sim->state_mutex);
 
 	current_time = get_current_time();
-	elapsed_time = current_time - coder->last_compile_start;
+	elapsed_time = current_time - last_compile_start;
 	if (elapsed_time >= sim->flag.time_to_burnout)
 		return (1);
 	return (0);
 }
+
 
 void	*monitor_routine(void *arg)
 {
