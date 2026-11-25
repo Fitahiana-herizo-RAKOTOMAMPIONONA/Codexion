@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:10:00 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 11:27:58 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 11:51:42 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ int	simulation_finished(t_simulation *sim)
 	pthread_mutex_lock(&sim->state_mutex);
 	while (i < sim->flag.number_of_coders)
 	{
-		if (sim->coders[i].compile_count < sim->flag
-            .number_of_compiles_required)
+		if (sim->coders[i].compile_count
+			< sim->flag.number_of_compiles_required)
 		{
 			pthread_mutex_unlock(&sim->state_mutex);
 			return (0);
