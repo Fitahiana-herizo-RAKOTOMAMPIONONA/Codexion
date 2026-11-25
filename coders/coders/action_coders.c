@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 08:11:43 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 11:44:43 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:09:20 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	take_dongles(t_simulation *sim, t_coder *coder, long current_time)
 {
 	pthread_mutex_lock(&sim->scheduler_mutex);
-	if (!can_take_dongles(coder, current_time))
+	if (can_take_dongles(coder, current_time))
 	{
 		pthread_mutex_unlock(&sim->scheduler_mutex);
 		return (0);
