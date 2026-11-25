@@ -6,15 +6,11 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:40:45 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/24 13:47:08 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 07:51:11 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "coders.h"
-#include "../simulation/simulation.h"
-#include "../utils/utils.h"
-#include <stdlib.h>
-#include "../scheduler/scheduler.h"
+#include "../codexion.h"
 
 int init_coders(t_simulation *sim)
 {

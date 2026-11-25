@@ -6,11 +6,10 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 08:29:40 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/17 14:30:55 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 07:58:01 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "flag.h"
 #include "../utils/utils.h"
 #include <stdlib.h>
 #include <string.h>

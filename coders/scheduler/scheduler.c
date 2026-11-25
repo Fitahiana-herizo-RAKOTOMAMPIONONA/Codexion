@@ -6,13 +6,12 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:29:52 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/24 13:19:34 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 07:59:54 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
-#include "scheduler.h"
-#include "../utils/utils.h"
+#include "../codexion.h"
 
 int submit_request(t_simulation *sim, t_coder *coder)
 {

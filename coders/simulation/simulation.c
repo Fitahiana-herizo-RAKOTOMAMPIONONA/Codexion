@@ -6,14 +6,11 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 10:01:46 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/24 13:14:50 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 08:01:17 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "simulation.h"
-#include "../scheduler/scheduler.h"
-#include "../utils/utils.h"
-#include "../monitor/monitor.h"
+#include "../codexion.h"
 
 int init_simulation_sync(t_simulation *sim)
 {

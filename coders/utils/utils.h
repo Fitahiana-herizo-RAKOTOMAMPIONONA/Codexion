@@ -2,7 +2,9 @@
 #define UTILS_H
 
 # include <stdio.h>
-# include "../simulation/simulation.h"
+# include "../codexion.h"
+
+typedef struct s_simulation t_simulation;
 
 typedef enum Action
 {

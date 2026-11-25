@@ -6,11 +6,11 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:10:00 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/24 13:05:26 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 07:58:46 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "monitor.h"
+#include "../codexion.h"
 
 int simulation_finished(t_simulation *sim)
 {
