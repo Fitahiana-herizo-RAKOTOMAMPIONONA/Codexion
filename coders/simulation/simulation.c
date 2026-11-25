@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 10:01:46 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 08:54:16 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 10:03:36 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,18 +39,25 @@ int	init_simulation_sync(t_simulation *sim)
 	return (1);
 }
 
-int	start_simulation(t_simulation *sim)
+static void	coders_int_compile_start(t_simulation *sim)
 {
 	int	i;
 
-	sim->stop = 0;
-	sim->start_time = get_current_time();
 	i = 0;
 	while (i < sim->flag.number_of_coders)
 	{
 		sim->coders[i].last_compile_start = sim->start_time;
 		i++;
 	}
+}
+
+int	start_simulation(t_simulation *sim)
+{
+	int	i;
+
+	sim->stop = 0;
+	sim->start_time = get_current_time();
+	coders_int_compile_start(sim);
 	if (pthread_create(&sim->scheduler_thread, NULL, scheduler_routine,
 			sim) != 0)
 		return (0);
@@ -69,5 +76,3 @@ int	start_simulation(t_simulation *sim)
 	pthread_join(sim->monitor, NULL);
 	return (1);
 }
-
-
