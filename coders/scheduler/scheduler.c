@@ -6,49 +6,11 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:29:52 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 09:01:59 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 11:22:49 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../header/codexion.h"
-
-int	submit_request(t_simulation *sim, t_coder *coder)
-{
-	t_request	request;
-	long		current_time;
-	long		deadline;
-
-	current_time = get_current_time();
-	deadline = coder->last_compile_start + sim->flag.time_to_burnout;
-	request = create_request(coder->id, current_time, deadline);
-	pthread_mutex_lock(&sim->scheduler_mutex);
-	if (!heap_insert(&sim->heap, request, sim->flag.scheduler))
-	{
-		pthread_mutex_unlock(&sim->scheduler_mutex);
-		return (0);
-	}
-	pthread_cond_signal(&sim->scheduler_cond);
-	pthread_mutex_unlock(&sim->scheduler_mutex);
-	return (1);
-}
-
-int	wait_for_grant(t_coder *coder)
-{
-	t_simulation	*sim;
-
-	sim = coder->sim;
-	pthread_mutex_lock(&coder->mutex);
-	while (!coder->granted && !simulation_stopped(sim))
-		pthread_cond_wait(&coder->cond, &coder->mutex);
-	if (simulation_stopped(sim))
-	{
-		pthread_mutex_unlock(&coder->mutex);
-		return (0);
-	}
-	coder->granted = 0;
-	pthread_mutex_unlock(&coder->mutex);
-	return (1);
-}
 
 static t_coder	*find_coder(t_simulation *sim, int coder_id)
 {
@@ -77,13 +39,45 @@ static void	wait_for_cooldown(t_simulation *sim, long available_at)
 		&timeout);
 }
 
+static int	conditionned_continue_boucle(t_simulation *sim, t_coder *coder,
+		t_request request)
+{
+	long	current_time;
+	long	available_at;
+
+	if (!coder)
+	{
+		heap_extract(&sim->heap, &request, sim->flag.scheduler);
+		return (0);
+	}
+	current_time = get_current_time();
+	if (coder->left->available || coder->right->available)
+	{
+		pthread_cond_wait(&sim->scheduler_cond, &sim->scheduler_mutex);
+		return (0);
+	}
+	available_at = coder->left->available_at;
+	if (coder->right->available_at > available_at)
+		available_at = coder->right->available_at;
+	if (current_time < available_at)
+	{
+		wait_for_cooldown(sim, available_at);
+		return (0);
+	}
+	return (1);
+}
+
+static void	update_dongle_status(t_coder *coder)
+{
+	coder->left->available = 1;
+	coder->right->available = 1;
+}
+
 void	*scheduler_routine(void *arg)
 {
 	t_simulation	*sim;
 	t_request		request;
 	t_coder			*coder;
-	long			current_time;
-	long			available_at;
 
 	sim = (t_simulation *)arg;
 	pthread_mutex_lock(&sim->scheduler_mutex);
@@ -95,28 +89,10 @@ void	*scheduler_routine(void *arg)
 			continue ;
 		}
 		coder = find_coder(sim, request.coder_id);
-		if (!coder)
-		{
-			heap_extract(&sim->heap, &request, sim->flag.scheduler);
+		if (!conditionned_continue_boucle(sim, coder, request))
 			continue ;
-		}
-		current_time = get_current_time();
-		if (coder->left->available || coder->right->available)
-		{
-			pthread_cond_wait(&sim->scheduler_cond, &sim->scheduler_mutex);
-			continue ;
-		}
-		available_at = coder->left->available_at;
-		if (coder->right->available_at > available_at)
-			available_at = coder->right->available_at;
-		if (current_time < available_at)
-		{
-			wait_for_cooldown(sim, available_at);
-			continue ;
-		}
 		heap_extract(&sim->heap, &request, sim->flag.scheduler);
-		coder->left->available = 1;
-		coder->right->available = 1;
+		update_dongle_status(coder);
 		pthread_mutex_lock(&coder->mutex);
 		coder->granted = 1;
 		pthread_cond_signal(&coder->cond);
@@ -124,9 +100,4 @@ void	*scheduler_routine(void *arg)
 	}
 	pthread_mutex_unlock(&sim->scheduler_mutex);
 	return (NULL);
-}
-
-void signal_coder()
-{
-    
 }

@@ -8,7 +8,7 @@ SRCS      = coders/codexion.c \
 			coders/parsing/parsing_flag.c coders/parsing/parsing_flag_help.c \
 			coders/utils/ft_str_tolower.c coders/utils/ft_print_format.c coders/utils/time.c coders/utils/calloc.c \
 			coders/coders/init_coders.c coders/coders/action_coders.c coders/coders/action_coders2.c coders/coders/destroy_coders_mutex.c \
-			coders/scheduler/scheduler.c coders/scheduler/heap.c coders/scheduler/heap2.c coders/scheduler/request.c\
+			coders/scheduler/scheduler.c coders/scheduler/heap.c coders/scheduler/heap2.c coders/scheduler/request.c coders/scheduler/scheduler_help.c \
 			coders/simulation/simulation.c coders/simulation/simulation_help.c\
 			coders/monitor/monitor.c \
 			coders/dongle/dongle.c
