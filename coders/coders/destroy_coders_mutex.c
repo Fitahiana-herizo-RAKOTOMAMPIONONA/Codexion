@@ -1,22 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   monitor.h                                          :+:      :+:    :+:   */
+/*   destroy_coders_mutex.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 10:14:25 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/24 10:16:09 by hrakoto2         ###   ########.fr       */
+/*   Created: 2026/11/25 09:56:55 by hrakoto2          #+#    #+#             */
+/*   Updated: 2026/11/25 09:57:14 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef MONITOR_H
-#define MONITOR_H
+#include "../header/codexion.h"
 
-#include "../simulation/simulation.h"
-#include "../utils/utils.h"
+void	destroy_coders_mutexes(t_simulation *sim, int count)
+{
+	int	i;
 
-int     check_burnout(t_simulation *sim, t_coder *coder);
-void    *monitor_routine(void *arg);
-    
-#endif
+	i = 0;
+	while (i < count)
+	{
+		pthread_cond_destroy(&sim->coders[i].cond);
+		pthread_mutex_destroy(&sim->coders[i].mutex);
+		i++;
+	}
+}

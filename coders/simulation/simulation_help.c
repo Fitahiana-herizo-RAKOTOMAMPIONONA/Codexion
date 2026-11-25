@@ -1,27 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   dongle.h                                           :+:      :+:    :+:   */
+/*   simulation_help.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrakoto2 <hrakoto>                         +#+  +:+       +#+        */
+/*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/16 08:29:47 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/16 09:44:04 by hrakoto2         ###   ########.fr       */
+/*   Created: 2026/11/25 08:54:24 by hrakoto2          #+#    #+#             */
+/*   Updated: 2026/11/25 10:03:57 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef DONGLE_H
-# define DONGLE_H
+#include "../header/codexion.h"
 
-#include "../codexion.h"
-
-typedef struct s_dongle
+int	simulation_stopped(t_simulation *sim)
 {
-    int             id;
-    int             available;
-    long            available_at;
-    pthread_mutex_t mutex;
-    pthread_cond_t  cond;
-} t_dongle;
+	int	stopped;
 
-#endif
+	pthread_mutex_lock(&sim->state_mutex);
+	stopped = sim->stop;
+	pthread_mutex_unlock(&sim->state_mutex);
+	return (stopped);
+}

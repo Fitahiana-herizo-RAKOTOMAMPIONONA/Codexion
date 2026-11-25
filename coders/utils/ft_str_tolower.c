@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_str_tolower.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrakoto2 <hrakoto>                         +#+  +:+       +#+        */
+/*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/21 07:49:51 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/16 08:29:37 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 08:29:06 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static int	ft_tolower(int c)
 	return (c);
 }
 
-char *ft_str_tolower(char *str)
+char	*ft_str_tolower(char *str)
 {
 	int	i;
 
