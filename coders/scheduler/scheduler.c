@@ -6,12 +6,12 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:29:52 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 07:59:54 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 08:04:35 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
-#include "../codexion.h"
+#include "../header/codexion.h"
 
 int submit_request(t_simulation *sim, t_coder *coder)
 {

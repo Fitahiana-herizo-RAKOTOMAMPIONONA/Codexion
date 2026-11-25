@@ -2,7 +2,7 @@
 #define UTILS_H
 
 # include <stdio.h>
-# include "../codexion.h"
+#include "../header/codexion.h"
 
 typedef struct s_simulation t_simulation;
 

@@ -1,9 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   codexion.h                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/25 08:04:44 by hrakoto2          #+#    #+#             */
+/*   Updated: 2026/11/25 08:05:55 by hrakoto2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef CODEXION_H
 # define CODEXION_H
 
 #include <pthread.h>
 #include <stdlib.h>
-#include "utils/utils.h"
+#include "../utils/utils.h"
 
 typedef struct s_simulation t_simulation;
 

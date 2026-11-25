@@ -6,11 +6,11 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 14:47:43 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 07:58:33 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 08:06:37 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../codexion.h"
+#include "../header/codexion.h"
 
 int init_heap(t_heap *heap, int capacity)
 {

@@ -6,11 +6,11 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 15:31:46 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 07:59:12 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 08:05:30 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../codexion.h"
+#include "../header/codexion.h"
 #include <stdlib.h>
 
 t_request create_request(int coder_id, long request_time, long deadline)
