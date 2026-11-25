@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 09:40:45 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 08:31:18 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 09:59:45 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,17 +40,32 @@ int	init_coders(t_simulation *sim)
 	return (1);
 }
 
-void	destroy_coders_mutexes(t_simulation *sim, int count)
+int	condition_break(t_simulation *sim, t_coder *coder)
 {
-	int	i;
-
-	i = 0;
-	while (i < count)
+	pthread_mutex_lock(&sim->state_mutex);
+	if (sim->stop
+		|| coder->compile_count >= sim->flag.number_of_compiles_required)
 	{
-		pthread_cond_destroy(&sim->coders[i].cond);
-		pthread_mutex_destroy(&sim->coders[i].mutex);
-		i++;
+		pthread_mutex_unlock(&sim->state_mutex);
+		return (0);
 	}
+	pthread_mutex_unlock(&sim->state_mutex);
+	if (!submit_request(sim, coder))
+	{
+		pthread_mutex_lock(&sim->state_mutex);
+		sim->stop = 1;
+		pthread_mutex_unlock(&sim->state_mutex);
+		return (0);
+	}
+	wait_for_grant(coder);
+	pthread_mutex_lock(&sim->state_mutex);
+	if (sim->stop)
+	{
+		pthread_mutex_unlock(&sim->state_mutex);
+		return (0);
+	}
+	pthread_mutex_unlock(&sim->state_mutex);
+	return (1);
 }
 
 void	*coder_routine(void *arg)
@@ -62,29 +77,8 @@ void	*coder_routine(void *arg)
 	sim = coder->sim;
 	while (1)
 	{
-		pthread_mutex_lock(&sim->state_mutex);
-		if (sim->stop
-			|| coder->compile_count >= sim->flag.number_of_compiles_required)
-		{
-			pthread_mutex_unlock(&sim->state_mutex);
+		if (!condition_break(sim, coder))
 			break ;
-		}
-		pthread_mutex_unlock(&sim->state_mutex);
-		if (!submit_request(sim, coder))
-		{
-			pthread_mutex_lock(&sim->state_mutex);
-			sim->stop = 1;
-			pthread_mutex_unlock(&sim->state_mutex);
-			break ;
-		}
-		wait_for_grant(coder);
-		pthread_mutex_lock(&sim->state_mutex);
-		if (sim->stop)
-		{
-			pthread_mutex_unlock(&sim->state_mutex);
-			break ;
-		}
-		pthread_mutex_unlock(&sim->state_mutex);
 		take_dongles(sim, coder, get_current_time());
 		if (!compile(sim, coder))
 		{
