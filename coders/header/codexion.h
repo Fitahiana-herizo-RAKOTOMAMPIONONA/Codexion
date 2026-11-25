@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 08:04:44 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 08:29:33 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 08:55:57 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,6 +107,7 @@ t_request					create_request(int coder_id, long request_time,
 								long deadline);
 
 int							parsing_flag(int argc, char **argv, t_flag *flag);
+int                         first_parse(int argc, char **argv, t_flag *flag);
 
 int							init_heap(t_heap *heap, int capacity);
 int							heap_insert(t_heap *heap, t_request request,

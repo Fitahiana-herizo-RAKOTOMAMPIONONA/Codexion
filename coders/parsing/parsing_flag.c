@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 08:29:40 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 08:28:25 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 08:45:05 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,11 +63,8 @@ static int	parse_long(char *str, long *value)
 
 int	parsing_flag(int argc, char **argv, t_flag *flag)
 {
-	if (!argv || !flag || argc != 9)
-	{
-		printf("Error: numbers of argument must 8.\n");
+	if (!first_parse(argc, argv, flag))
 		return (0);
-	}
 	if (!parse_int(argv[1], &flag->number_of_coders) || !parse_long(argv[2],
 			&flag->time_to_burnout) || !parse_long(argv[3],
 			&flag->time_to_compile) || !parse_long(argv[4],

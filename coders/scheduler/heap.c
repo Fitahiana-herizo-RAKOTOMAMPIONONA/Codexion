@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 14:47:43 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 08:28:33 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 08:38:44 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,26 +77,4 @@ void	heap_down(t_heap *heap, int index, t_scheduler scheduler)
 		heap->queue.requests[priority] = temp;
 		index = priority;
 	}
-}
-
-int	heap_extract(t_heap *heap, t_request *request, t_scheduler scheduler)
-{
-	if (!heap || !request || heap->queue.size == 0)
-		return (0);
-	*request = heap->queue.requests[0];
-	heap->queue.size--;
-	if (heap->queue.size > 0)
-	{
-		heap->queue.requests[0] = heap->queue.requests[heap->queue.size];
-		heap_down(heap, 0, scheduler);
-	}
-	return (1);
-}
-
-int	heap_peek(t_heap *heap, t_request *request)
-{
-	if (!heap || !request || heap->queue.size == 0)
-		return (0);
-	*request = heap->queue.requests[0];
-	return (1);
 }

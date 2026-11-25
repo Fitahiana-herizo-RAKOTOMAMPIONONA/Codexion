@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 09:29:52 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 08:28:46 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 09:01:59 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,4 +124,9 @@ void	*scheduler_routine(void *arg)
 	}
 	pthread_mutex_unlock(&sim->scheduler_mutex);
 	return (NULL);
+}
+
+void signal_coder()
+{
+    
 }

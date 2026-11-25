@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 08:11:43 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 08:27:48 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 08:32:48 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,15 +33,6 @@ void	release_dongles(t_simulation *sim, t_coder *coder, long current_time,
 	coder->right->available_at = current_time + dongle_cooldown;
 	pthread_cond_broadcast(&sim->scheduler_cond);
 	pthread_mutex_unlock(&sim->scheduler_mutex);
-}
-
-int	can_take_dongles(t_coder *coder, long current_time)
-{
-	if (coder->left->available == 0 && coder->right->available == 0)
-		if (current_time >= coder->left->available_at
-			&& current_time >= coder->right->available_at)
-			return (1);
-	return (0);
 }
 
 int	compile(t_simulation *sim, t_coder *coder)
