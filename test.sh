@@ -1,0 +1,1 @@
+./codexion.out 2 800 200 200 200 4 200 fifo
