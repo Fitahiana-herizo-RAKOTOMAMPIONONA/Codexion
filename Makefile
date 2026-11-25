@@ -5,12 +5,10 @@ CFLAGS	+= -pthread
 NAME      = codexion.out
 
 SRCS      = coders/codexion.c \
-			coders/flag/parsing_flag.c \
+			coders/parsing/parsing_flag.c \
 			coders/utils/ft_str_tolower.c coders/utils/ft_print_format.c coders/utils/time.c coders/utils/calloc.c \
-			coders/coders/init_coders.c \
-			coders/heap/heap.c \
-			coders/request/request.c \
-			coders/scheduler/scheduler.c \
+			coders/coders/init_coders.c coders/coders/action_coders.c \
+			coders/scheduler/scheduler.c coders/scheduler/heap.c coders/scheduler/request.c\
 			coders/simulation/simulation.c \
 			coders/monitor/monitor.c
 			

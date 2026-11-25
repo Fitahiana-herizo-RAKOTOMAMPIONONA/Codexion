@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 08:29:40 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 07:58:01 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 08:17:01 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ int	parsing_flag(int argc, char **argv, t_flag *flag)
 		return (0);
 	}
 	if (!parse_int(argv[1], &flag->number_of_coders)
-        || !parse_long(argv[2], &flag->time_to_burnout)
+		|| !parse_long(argv[2], &flag->time_to_burnout)
         || !parse_long(argv[3], &flag->time_to_compile)
         || !parse_long(argv[4], &flag->time_to_debug)
         || !parse_long(argv[5], &flag->time_to_refactor)

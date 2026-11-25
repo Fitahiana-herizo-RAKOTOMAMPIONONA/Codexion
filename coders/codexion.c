@@ -1,39 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   codexion.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/25 08:13:39 by hrakoto2          #+#    #+#             */
+/*   Updated: 2026/11/25 08:19:07 by hrakoto2         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <stdio.h>
 #include "utils/utils.h"
 #include "header/codexion.h"
-
-
-
-
-void status_coder_can_take(t_simulation *sim)
-{
-    int i;
-
-    printf(" ============ STATUS DONGLE =============\n");
-    i = 0;
-    while (i < sim->flag.number_of_coders)
-    {
-        printf("%d\n",can_take_dongles(&sim->coders[i], get_current_time()));
-        i++;
-    }
-}
-
-void status_dongle(t_simulation *sim)
-{
-    int i;
-
-    printf(" ============ STATUS DONGLE =============\n");
-    i = 0;
-    while (i < sim->flag.number_of_coders)
-    {
-        printf("Dongle %d : %s | Available at: %ld   current TIme %ld\n",
-            sim->dongles[i].id,
-            sim->dongles[i].available ? "OCCUPIED" : "FREE",
-            sim->dongles[i].available_at,
-            get_current_time());
-        i++;
-    }
-}
 
 int join_simulation(t_simulation *sim)
 {

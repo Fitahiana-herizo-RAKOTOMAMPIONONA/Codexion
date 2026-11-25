@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 08:04:44 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 08:05:55 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 08:14:31 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,6 +132,8 @@ int     take_dongles(t_simulation *sim, t_coder *coder, long current_time);
 void    release_dongles(t_simulation *sim, t_coder *coder, long current_time, int dongle_cooldown);
 int     can_take_dongles(t_coder *coder, long current_time);
 
+int     debug(t_simulation *sim, t_coder *coder);
+int     refactoring(t_simulation *sim, t_coder *coder);
 int     compile(t_simulation *sim, t_coder *coder);
 void    *coder_routine(void *arg);
 
