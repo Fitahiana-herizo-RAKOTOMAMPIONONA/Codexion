@@ -6,7 +6,7 @@
 /*   By: hrakoto2 <hrakoto2@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:10:00 by hrakoto2          #+#    #+#             */
-/*   Updated: 2026/11/25 10:44:46 by hrakoto2         ###   ########.fr       */
+/*   Updated: 2026/11/25 11:01:02 by hrakoto2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,6 @@ int	check_burnout(t_simulation *sim, t_coder *coder)
 	pthread_mutex_lock(&sim->state_mutex);
 	last_compile_start = coder->last_compile_start;
 	pthread_mutex_unlock(&sim->state_mutex);
-
 	current_time = get_current_time();
 	elapsed_time = current_time - last_compile_start;
 	if (elapsed_time >= sim->flag.time_to_burnout)
@@ -80,6 +79,19 @@ int	check_burnout(t_simulation *sim, t_coder *coder)
 	return (0);
 }
 
+int	conditionned_return_null(t_simulation *sim, int stopped, int i)
+{
+	if (stopped)
+		return (0);
+	if (check_burnout(sim, &sim->coders[i]))
+	{
+		print_format(sim, BURNOUT, get_elapsed_time(sim->start_time),
+			sim->coders[i].id);
+		set_simulation_stop(sim);
+		return (0);
+	}
+	return (1);
+}
 
 void	*monitor_routine(void *arg)
 {
@@ -96,15 +108,8 @@ void	*monitor_routine(void *arg)
 			pthread_mutex_lock(&sim->state_mutex);
 			stopped = sim->stop;
 			pthread_mutex_unlock(&sim->state_mutex);
-			if (stopped)
+			if (!conditionned_return_null(sim, stopped, i))
 				return (NULL);
-			if (check_burnout(sim, &sim->coders[i]))
-			{
-				print_format(sim, BURNOUT, get_elapsed_time(sim->start_time),
-					sim->coders[i].id);
-				set_simulation_stop(sim);
-				return (NULL);
-			}
 			i++;
 		}
 		precise_sleep(1);
