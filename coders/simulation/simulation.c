@@ -76,3 +76,35 @@ int	start_simulation(t_simulation *sim)
 	pthread_join(sim->monitor, NULL);
 	return (1);
 }
+
+int	join_simulation(t_simulation *sim)
+{
+	int	i;
+
+	i = 0;
+	while (i < sim->flag.number_of_coders)
+	{
+		pthread_join(sim->coders[i].thread, NULL);
+		i++;
+	}
+	pthread_join(sim->scheduler_thread, NULL);
+	return (1);
+}
+
+int	initilize_simulation(t_simulation *sim)
+{
+	if (!init_coders(sim))
+	{
+		printf("Error initialisation coders");
+		return (0);
+	}
+	if (!init_dongle(sim))
+	{
+		printf("Error initialisation dongle");
+		free_coders_dongles(sim);
+		return (0);
+	}
+	assign_dongle(sim);
+	init_heap(&sim->heap, sim->flag.number_of_coders);
+	return (1);
+}
