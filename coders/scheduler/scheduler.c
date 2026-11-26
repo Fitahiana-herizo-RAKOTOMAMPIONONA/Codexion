@@ -66,14 +66,12 @@ static long	get_min_cooldown(t_simulation *sim, long current_time)
 	while (i < sim->heap.queue.size)
 	{
 		coder = find_coder(sim, sim->heap.queue.requests[i].coder_id);
-		if (coder && coder->left->available == 0
-			&& coder->right->available == 0)
+		if (coder && !coder->left->available && !coder->right->available)
 		{
 			ready_at = coder->left->available_at;
 			if (coder->right->available_at > ready_at)
 				ready_at = coder->right->available_at;
-			if (ready_at > current_time
-				&& (min_time == 0 || ready_at < min_time))
+			if (ready_at > current_time && (!min_time || ready_at < min_time))
 				min_time = ready_at;
 		}
 		i++;

@@ -108,6 +108,10 @@ t_request					create_request(int coder_id, long request_time,
 
 int							parsing_flag(int argc, char **argv, t_flag *flag);
 int							first_parse(int argc, char **argv, t_flag *flag);
+int							parse_int_field(char *name, char *str, int *out);
+int							parse_long_field(char *name, char *str, long *out);
+int							parse_cooldown_field(char *str, int *out);
+long						ft_atol_pos(char *str);
 
 int							init_heap(t_heap *heap, int capacity);
 int							heap_insert(t_heap *heap, t_request request,
