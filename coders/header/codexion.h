@@ -115,11 +115,14 @@ int							heap_insert(t_heap *heap, t_request request,
 int							heap_extract(t_heap *heap, t_request *request,
 								t_scheduler scheduler);
 int							heap_peek(t_heap *heap, t_request *request);
+int							heap_remove_at(t_heap *heap, int index,
+								t_scheduler scheduler);
 void						heap_up(t_heap *heap, int index,
 								t_scheduler scheduler);
 void						heap_down(t_heap *heap, int index,
 								t_scheduler scheduler);
 
+t_coder						*find_coder(t_simulation *sim, int coder_id);
 void						*scheduler_routine(void *arg);
 int							submit_request(t_simulation *sim, t_coder *coder);
 int							wait_for_grant(t_coder *coder);

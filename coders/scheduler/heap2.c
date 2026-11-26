@@ -12,18 +12,26 @@
 
 #include "../header/codexion.h"
 
+int	heap_remove_at(t_heap *heap, int index, t_scheduler scheduler)
+{
+	if (!heap || index < 0 || index >= heap->queue.size)
+		return (0);
+	heap->queue.size--;
+	if (index < heap->queue.size)
+	{
+		heap->queue.requests[index] = heap->queue.requests[heap->queue.size];
+		heap_down(heap, index, scheduler);
+		heap_up(heap, index, scheduler);
+	}
+	return (1);
+}
+
 int	heap_extract(t_heap *heap, t_request *request, t_scheduler scheduler)
 {
 	if (!heap || !request || heap->queue.size == 0)
 		return (0);
 	*request = heap->queue.requests[0];
-	heap->queue.size--;
-	if (heap->queue.size > 0)
-	{
-		heap->queue.requests[0] = heap->queue.requests[heap->queue.size];
-		heap_down(heap, 0, scheduler);
-	}
-	return (1);
+	return (heap_remove_at(heap, 0, scheduler));
 }
 
 int	heap_peek(t_heap *heap, t_request *request)
