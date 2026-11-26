@@ -68,6 +68,24 @@ int	condition_break(t_simulation *sim, t_coder *coder)
 	return (1);
 }
 
+static int general_routine(t_simulation *sim, t_coder *coder)
+{
+	take_dongles(sim, coder, get_current_time());
+	if (!compile(sim, coder))
+	{
+		release_dongles(sim, coder, get_current_time(),
+			sim->flag.dongle_cooldown);
+		return (0);
+	}
+	release_dongles(sim, coder, get_current_time(),
+		sim->flag.dongle_cooldown);
+	if (!debug(sim, coder))
+		return (0);
+	if (!refactoring(sim, coder))
+		return (0);
+	return(1);
+}
+
 void	*coder_routine(void *arg)
 {
 	t_coder			*coder;
@@ -75,22 +93,17 @@ void	*coder_routine(void *arg)
 
 	coder = (t_coder *)arg;
 	sim = coder->sim;
+	if (sim->flag.number_of_coders == 1)
+	{
+		print_format(sim, TAKE, get_elapsed_time(sim->start_time), coder->id);
+		interruptible_sleep(sim, sim->flag.time_to_burnout + 10);
+		return (NULL);
+	}
 	while (1)
 	{
 		if (!condition_break(sim, coder))
 			break ;
-		take_dongles(sim, coder, get_current_time());
-		if (!compile(sim, coder))
-		{
-			release_dongles(sim, coder, get_current_time(),
-				sim->flag.dongle_cooldown);
-			return (NULL);
-		}
-		release_dongles(sim, coder, get_current_time(),
-			sim->flag.dongle_cooldown);
-		if (!debug(sim, coder))
-			return (NULL);
-		if (!refactoring(sim, coder))
+		if(!general_routine(sim,coder))
 			return (NULL);
 	}
 	return (NULL);

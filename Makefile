@@ -2,7 +2,7 @@ CC        = cc
 CFLAGS    = -Wall -Wextra -Werror
 CFLAGS	+= -pthread
 
-NAME      = codexion.out
+NAME      = codexion
 
 SRCS      = coders/codexion.c \
 			coders/parsing/parsing_flag.c coders/parsing/parsing_flag_help.c \
