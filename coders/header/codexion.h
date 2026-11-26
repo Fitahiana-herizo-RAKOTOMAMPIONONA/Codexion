@@ -155,5 +155,7 @@ void						*coder_routine(void *arg);
 int							start_simulation(t_simulation *sim);
 int							init_simulation_sync(t_simulation *sim);
 int							simulation_stopped(t_simulation *sim);
+int							join_simulation(t_simulation *sim);
+int							initilize_simulation(t_simulation *sim);
 
 #endif
