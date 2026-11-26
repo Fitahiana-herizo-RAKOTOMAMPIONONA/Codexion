@@ -108,6 +108,10 @@ t_request					create_request(int coder_id, long request_time,
 
 int							parsing_flag(int argc, char **argv, t_flag *flag);
 int							first_parse(int argc, char **argv, t_flag *flag);
+int							parse_int_field(char *name, char *str, int *out);
+int							parse_long_field(char *name, char *str, long *out);
+int							parse_cooldown_field(char *str, int *out);
+long						ft_atol_pos(char *str);
 
 int							init_heap(t_heap *heap, int capacity);
 int							heap_insert(t_heap *heap, t_request request,
@@ -115,11 +119,14 @@ int							heap_insert(t_heap *heap, t_request request,
 int							heap_extract(t_heap *heap, t_request *request,
 								t_scheduler scheduler);
 int							heap_peek(t_heap *heap, t_request *request);
+int							heap_remove_at(t_heap *heap, int index,
+								t_scheduler scheduler);
 void						heap_up(t_heap *heap, int index,
 								t_scheduler scheduler);
 void						heap_down(t_heap *heap, int index,
 								t_scheduler scheduler);
 
+t_coder						*find_coder(t_simulation *sim, int coder_id);
 void						*scheduler_routine(void *arg);
 int							submit_request(t_simulation *sim, t_coder *coder);
 int							wait_for_grant(t_coder *coder);

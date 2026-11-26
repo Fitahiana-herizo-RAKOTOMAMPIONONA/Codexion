@@ -11,9 +11,9 @@
 /* ************************************************************************** */
 
 #include "../header/codexion.h"
-#include "time.h"
 #include <errno.h>
 #include <sys/time.h>
+#include <unistd.h>
 
 long	get_current_time(void)
 {
@@ -30,13 +30,11 @@ long	get_elapsed_time(long start_time)
 
 void	precise_sleep(long duration_ms)
 {
-	struct timespec	req;
+	long	start;
 
-	req.tv_sec = duration_ms / 1000;
-	req.tv_nsec = (duration_ms % 1000) * 1000000L;
-	while (nanosleep(&req, &req) == -1)
-	{
-	}
+	start = get_current_time();
+	while ((get_current_time() - start) < duration_ms)
+		usleep(100);
 }
 
 int	interruptible_sleep(t_simulation *sim, long duration)
@@ -57,8 +55,6 @@ int	interruptible_sleep(t_simulation *sim, long duration)
 	{
 		ret = pthread_cond_timedwait(&sim->sleep_cond, &sim->state_mutex,
 				&deadline);
-		if (ret == ETIMEDOUT)
-			break ;
 		if (ret != 0)
 			break ;
 	}

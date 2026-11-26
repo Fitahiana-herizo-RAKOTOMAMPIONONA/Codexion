@@ -75,6 +75,8 @@ int	compare_request(t_request a, t_request b, t_scheduler scheduler)
 	{
 		if (a.deadline != b.deadline)
 			return (a.deadline < b.deadline);
+		if (a.request_time != b.request_time)
+			return (a.request_time < b.request_time);
 	}
 	return (a.coder_id < b.coder_id);
 }

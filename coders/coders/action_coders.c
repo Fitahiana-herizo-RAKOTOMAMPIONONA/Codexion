@@ -14,16 +14,7 @@
 
 int	take_dongles(t_simulation *sim, t_coder *coder, long current_time)
 {
-	pthread_mutex_lock(&sim->scheduler_mutex);
-	if (can_take_dongles(coder, current_time))
-	{
-		pthread_mutex_unlock(&sim->scheduler_mutex);
-		return (0);
-	}
-	coder->left->available = 1;
-	coder->right->available = 1;
-	pthread_cond_broadcast(&sim->scheduler_cond);
-	pthread_mutex_unlock(&sim->scheduler_mutex);
+	(void)current_time;
 	print_format(sim, TAKE, get_elapsed_time(sim->start_time), coder->id);
 	print_format(sim, TAKE, get_elapsed_time(sim->start_time), coder->id);
 	return (1);

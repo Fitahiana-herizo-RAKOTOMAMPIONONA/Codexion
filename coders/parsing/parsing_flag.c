@@ -12,52 +12,23 @@
 
 #include "../utils/utils.h"
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-static int	is_number(char *str)
+static int	parse_scheduler(char *str, t_scheduler *sched)
 {
-	int	i;
+	char	*lower;
 
-	if (!str || !str[0])
-		return (0);
-	i = 0;
-	while (str[i])
+	lower = ft_str_tolower(str);
+	if (strcmp(lower, "fifo") == 0)
+		*sched = FIFO;
+	else if (strcmp(lower, "edf") == 0)
+		*sched = EDF;
+	else
 	{
-		if (str[i] < '0' || str[i] > '9')
-			return (0);
-		i++;
+		printf("Error: invalid scheduler '%s': must be 'fifo' or 'edf'.\n",
+			str);
+		return (0);
 	}
-	return (1);
-}
-
-static int	parse_int(char *str, int *value)
-{
-	if (!is_number(str))
-		return (0);
-	*value = atoi(str);
-	if (*value <= 0)
-		return (0);
-	return (1);
-}
-
-static int	parse_int_zero(char *str, int *value)
-{
-	if (!is_number(str))
-		return (0);
-	*value = atoi(str);
-	if (*value < 0)
-		return (0);
-	return (1);
-}
-
-static int	parse_long(char *str, long *value)
-{
-	if (!is_number(str))
-		return (0);
-	*value = atol(str);
-	if (*value <= 0)
-		return (0);
 	return (1);
 }
 
@@ -65,25 +36,22 @@ int	parsing_flag(int argc, char **argv, t_flag *flag)
 {
 	if (!first_parse(argc, argv, flag))
 		return (0);
-	if (!parse_int(argv[1], &flag->number_of_coders) || !parse_long(argv[2],
-			&flag->time_to_burnout) || !parse_long(argv[3],
-			&flag->time_to_compile) || !parse_long(argv[4],
-			&flag->time_to_debug) || !parse_long(argv[5],
-			&flag->time_to_refactor) || !parse_int(argv[6],
-			&flag->number_of_compiles_required) || !parse_int_zero(argv[7],
-			&flag->dongle_cooldown))
-	{
-		printf("Error: number argument invalid.\n");
+	if (!parse_int_field("number_of_coders", argv[1], &flag->number_of_coders))
 		return (0);
-	}
-	if (strcmp(ft_str_tolower(argv[8]), "fifo") == 0)
-		flag->scheduler = FIFO;
-	else if (strcmp(ft_str_tolower(argv[8]), "edf") == 0)
-		flag->scheduler = EDF;
-	else
-	{
-		printf("Error: scheduler invalid (fifo or edf).\n");
+	if (!parse_long_field("time_to_burnout", argv[2], &flag->time_to_burnout))
 		return (0);
-	}
+	if (!parse_long_field("time_to_compile", argv[3], &flag->time_to_compile))
+		return (0);
+	if (!parse_long_field("time_to_debug", argv[4], &flag->time_to_debug))
+		return (0);
+	if (!parse_long_field("time_to_refactor", argv[5], &flag->time_to_refactor))
+		return (0);
+	if (!parse_int_field("number_of_compiles_required", argv[6],
+			&flag->number_of_compiles_required))
+		return (0);
+	if (!parse_cooldown_field(argv[7], &flag->dongle_cooldown))
+		return (0);
+	if (!parse_scheduler(argv[8], &flag->scheduler))
+		return (0);
 	return (1);
 }

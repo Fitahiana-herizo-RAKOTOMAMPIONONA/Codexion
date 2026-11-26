@@ -12,6 +12,13 @@
 
 #include "../header/codexion.h"
 
+t_coder	*find_coder(t_simulation *sim, int coder_id)
+{
+	if (coder_id < 1 || coder_id > sim->flag.number_of_coders)
+		return (NULL);
+	return (&sim->coders[coder_id - 1]);
+}
+
 int	submit_request(t_simulation *sim, t_coder *coder)
 {
 	t_request	request;

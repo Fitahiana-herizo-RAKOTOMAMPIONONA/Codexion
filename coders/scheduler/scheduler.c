@@ -12,13 +12,6 @@
 
 #include "../header/codexion.h"
 
-static t_coder	*find_coder(t_simulation *sim, int coder_id)
-{
-	if (coder_id < 1 || coder_id > sim->flag.number_of_coders)
-		return (NULL);
-	return (&sim->coders[coder_id - 1]);
-}
-
 static void	wait_for_cooldown(t_simulation *sim, long available_at)
 {
 	struct timespec	timeout;
@@ -39,64 +32,92 @@ static void	wait_for_cooldown(t_simulation *sim, long available_at)
 		&timeout);
 }
 
-static int	conditionned_continue_boucle(t_simulation *sim, t_coder *coder,
-		t_request request)
+static int	find_ready_request(t_simulation *sim, long current_time)
 {
-	long	current_time;
-	long	available_at;
+	int		i;
+	int		best_idx;
+	t_coder	*coder;
 
-	if (!coder)
+	i = 0;
+	best_idx = -1;
+	while (i < sim->heap.queue.size)
 	{
-		heap_extract(&sim->heap, &request, sim->flag.scheduler);
-		return (0);
+		coder = find_coder(sim, sim->heap.queue.requests[i].coder_id);
+		if (coder && can_take_dongles(coder, current_time))
+		{
+			if (best_idx == -1 || compare_request(sim->heap.queue.requests[i],
+					sim->heap.queue.requests[best_idx], sim->flag.scheduler))
+				best_idx = i;
+		}
+		i++;
 	}
-	current_time = get_current_time();
-	if (coder->left->available || coder->right->available)
-	{
-		pthread_cond_wait(&sim->scheduler_cond, &sim->scheduler_mutex);
-		return (0);
-	}
-	available_at = coder->left->available_at;
-	if (coder->right->available_at > available_at)
-		available_at = coder->right->available_at;
-	if (current_time < available_at)
-	{
-		wait_for_cooldown(sim, available_at);
-		return (0);
-	}
-	return (1);
+	return (best_idx);
 }
 
-static void	update_dongle_status(t_coder *coder)
+static long	get_min_cooldown(t_simulation *sim, long current_time)
 {
+	int		i;
+	long	min_time;
+	long	ready_at;
+	t_coder	*coder;
+
+	i = 0;
+	min_time = 0;
+	while (i < sim->heap.queue.size)
+	{
+		coder = find_coder(sim, sim->heap.queue.requests[i].coder_id);
+		if (coder && !coder->left->available && !coder->right->available)
+		{
+			ready_at = coder->left->available_at;
+			if (coder->right->available_at > ready_at)
+				ready_at = coder->right->available_at;
+			if (ready_at > current_time && (!min_time || ready_at < min_time))
+				min_time = ready_at;
+		}
+		i++;
+	}
+	return (min_time);
+}
+
+static void	grant_coder(t_simulation *sim, int idx)
+{
+	t_coder		*coder;
+	t_request	req;
+
+	req = sim->heap.queue.requests[idx];
+	coder = find_coder(sim, req.coder_id);
+	heap_remove_at(&sim->heap, idx, sim->flag.scheduler);
+	if (!coder)
+		return ;
 	coder->left->available = 1;
 	coder->right->available = 1;
+	pthread_mutex_lock(&coder->mutex);
+	coder->granted = 1;
+	pthread_cond_signal(&coder->cond);
+	pthread_mutex_unlock(&coder->mutex);
 }
 
 void	*scheduler_routine(void *arg)
 {
 	t_simulation	*sim;
-	t_request		request;
-	t_coder			*coder;
+	int				ready_idx;
+	long			min_time;
 
 	sim = (t_simulation *)arg;
 	pthread_mutex_lock(&sim->scheduler_mutex);
 	while (!simulation_stopped(sim))
 	{
-		if (!heap_peek(&sim->heap, &request))
+		ready_idx = find_ready_request(sim, get_current_time());
+		if (ready_idx >= 0)
 		{
-			pthread_cond_wait(&sim->scheduler_cond, &sim->scheduler_mutex);
+			grant_coder(sim, ready_idx);
 			continue ;
 		}
-		coder = find_coder(sim, request.coder_id);
-		if (!conditionned_continue_boucle(sim, coder, request))
-			continue ;
-		heap_extract(&sim->heap, &request, sim->flag.scheduler);
-		update_dongle_status(coder);
-		pthread_mutex_lock(&coder->mutex);
-		coder->granted = 1;
-		pthread_cond_signal(&coder->cond);
-		pthread_mutex_unlock(&coder->mutex);
+		min_time = get_min_cooldown(sim, get_current_time());
+		if (min_time > 0)
+			wait_for_cooldown(sim, min_time);
+		else
+			pthread_cond_wait(&sim->scheduler_cond, &sim->scheduler_mutex);
 	}
 	pthread_mutex_unlock(&sim->scheduler_mutex);
 	return (NULL);
